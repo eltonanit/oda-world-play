@@ -1,154 +1,111 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>ODA WORLD</title>
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body style="background:#0b1c33">
-    <div id="porta" style="position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b1c33;font-family:system-ui,sans-serif;color:#fff">
-      <div style="font-size:30px;font-weight:800;letter-spacing:1px;color:#f5c542">ODA WORLD</div>
-      <div style="font-size:15px;opacity:.8">Private preview · invite only</div>
-      <input id="parola" type="password" placeholder="Password" autocomplete="current-password" style="font-size:18px;padding:12px 16px;border-radius:12px;border:2px solid #f5c542;width:220px;text-align:center">
-      <button id="entra" style="font-size:18px;font-weight:700;padding:12px 40px;border-radius:12px;border:0;background:#f5c542;color:#2a2116">Enter</button>
-      <div id="sbagliata" style="color:#ff8a7a;font-size:14px;height:18px"></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ODA WORLD</title>
+  <link rel="shortcut icon" href="TemplateData/favicon.ico">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #1b3b6b, #07111f 70%); font-family: system-ui, -apple-system, sans-serif; }
+    /* sul PC: il gioco dentro un iPhone che entra nell'altezza della finestra */
+    #telefono { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #000; box-sizing: content-box; overflow: hidden; }
+    body.pc #telefono { border: 12px solid #111; border-radius: 56px; box-shadow: 0 0 0 2px #3a3a3c, 0 30px 80px rgba(0,0,0,.6); }
+    body.pc #isola { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 30%; height: 3.6%; background: #000; border-radius: 20px; z-index: 5; pointer-events: none; }
+    body.mobile #telefono { left: 0; top: 0; transform: none; width: 100vw; height: 100dvh; }
+    body.mobile #isola { display: none; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #0b1c33; }
+    /* sul PC lo schermo parte sotto la barra di stato, come in Safari su un iPhone vero (l'isola non copre il gioco) */
+    #schermo { position: absolute; left: 0; right: 0; bottom: 0; top: 0; }
+    body.pc #schermo { top: 6.2%; }
+    #stato { display: none; }
+    body.pc #stato { display: flex; position: absolute; top: 0; left: 0; right: 0; height: 6.2%; align-items: center; justify-content: space-between; padding: 0 9%; box-sizing: border-box; color: #fff; font-weight: 700; font-size: 15px; background: #000; z-index: 4; }
+    /* caricamento e porta, dentro lo schermo del telefono */
+    .velo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#0b1c33, #12335e); color: #fff; z-index: 4; }
+    .titolo { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #f5c542; text-shadow: 0 3px 0 #7a4a00; }
+    .sotto { font-size: 14px; opacity: .8; text-align: center; padding: 0 24px; }
+    #barra { width: 62%; height: 14px; border-radius: 10px; background: rgba(255,255,255,.15); overflow: hidden; border: 2px solid #f5c542; }
+    #pieno { width: 0; height: 100%; background: linear-gradient(90deg, #f5c542, #ffe08a); transition: width .3s; }
+    #perc { font-size: 18px; font-weight: 800; color: #ffe08a; }
+    #parola { font-size: 18px; padding: 12px 16px; border-radius: 12px; border: 2px solid #f5c542; width: 200px; text-align: center; }
+    #entra { font-size: 18px; font-weight: 800; padding: 12px 40px; border-radius: 12px; border: 0; background: #f5c542; color: #2a2116; cursor: pointer; }
+    #sbagliata { color: #ff8a7a; font-size: 14px; height: 18px; }
+  </style>
+</head>
+<body>
+  <div id="telefono">
+    <div id="isola"></div>
+    <div id="stato"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
+    <div id="schermo">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="caricamento" class="velo" style="display:none">
+      <div class="titolo">ODA WORLD</div>
+      <div id="barra"><div id="pieno"></div></div>
+      <div id="perc">0%</div>
+      <div class="sotto" id="nota">First time: about 70 MB to download.<br>Next time it opens much faster.</div>
     </div>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">ODA WORLD</div>
-      </div>
+    <div id="porta" class="velo">
+      <div class="titolo">ODA WORLD</div>
+      <div class="sotto">Private preview · invite only</div>
+      <input id="parola" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="entra">Enter</button>
+      <div id="sbagliata"></div>
     </div>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
+    </div>
+  </div>
+  <script>
+    // Elton 28/11: sul PC il gioco si vede dentro un iPhone (proporzioni di un iPhone 15, 393 x 852) alto quanto la finestra;
+    // sul telefono vero riempie tutto lo schermo.
+    var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    document.body.className = mobile ? "mobile" : "pc";
+    var tel = document.getElementById("telefono");
+    function misura() {
+      if (mobile) return;
+      var h = Math.min(window.innerHeight - 48, 932), w = Math.round(h * 393 / 852);
+      if (w > window.innerWidth - 48) { w = window.innerWidth - 48; h = Math.round(w * 852 / 393); }
+      tel.style.width = w + "px"; tel.style.height = h + "px";
+    }
+    misura(); window.addEventListener("resize", misura);
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+    var canvas = document.getElementById("unity-canvas");
+    var config = {
+      arguments: [],
+      dataUrl: "Build/Web.data.unityweb",
+      frameworkUrl: "Build/Web.framework.js.unityweb",
+      codeUrl: "Build/Web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "ODA WORLD", productName: "ODA WORLD", productVersion: "1.0",
+      autoSyncPersistentDataPath: true,   // chiavi, quadratini e progressi restano riaprendo il link
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),   // l'iPhone ha 3: si scende a 2, piu' leggero
+      showBanner: function (msg, type) { if (type == "error") document.getElementById("nota").textContent = msg; },
+    };
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/Web.data.unityweb",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "ODA WORLD",
-        productName: "ODA WORLD",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      config.autoSyncPersistentDataPath = true;   // chiavi, quadratini e progressi restano riaprendo il link
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);   // l'iPhone ha 3: si scende a 2, piu' leggero
-
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "430px";    // sul PC il gioco si vede a misura di iPhone
-        canvas.style.height = "932px";
-      }
-
-      function avvia() {
+    function avvia() {
       document.getElementById("porta").remove();
-      document.querySelector("#unity-loading-bar").style.display = "block";
+      var vel = document.getElementById("caricamento"); vel.style.display = "flex";
+      var s = document.createElement("script");
+      s.src = "Build/Web.loader.js";
+      s.onload = function () {
+        createUnityInstance(canvas, config, function (p) {
+          var v = Math.round(p * 100);
+          document.getElementById("pieno").style.width = v + "%";
+          document.getElementById("perc").textContent = v < 90 ? v + "%" : "Starting the game…";
+        }).then(function () { vel.remove(); })
+          .catch(function (m) { document.getElementById("nota").textContent = "Error: " + m; });
+      };
+      document.body.appendChild(s);
+    }
 
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-      }
-
-      // la porta: non e' una cassaforte (i file sono pubblici), serve a non lasciare il gioco aperto a chi passa
-      const H = "b15cb2f22ce538b56805462a538a1468b2d6a66c30a2c560e916c0911ad1e5ab";
-      async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join(""); }
-      async function prova(t) { if (await sha(t.trim().toLowerCase()) === H) { try { localStorage.setItem("oda_porta", H); } catch (e) {} avvia(); } else document.getElementById("sbagliata").textContent = "Wrong password"; }
-      let gia = null; try { gia = localStorage.getItem("oda_porta"); } catch (e) {}
-      if (gia === H) avvia();
-      document.getElementById("entra").onclick = () => prova(document.getElementById("parola").value);
-      document.getElementById("parola").onkeydown = (e) => { if (e.key === "Enter") prova(e.target.value); };
-
-    </script>
-  </body>
+    // la porta: non e' una cassaforte (i file sono pubblici), serve a non lasciare il gioco aperto a chi passa
+    var H = "b15cb2f22ce538b56805462a538a1468b2d6a66c30a2c560e916c0911ad1e5ab";
+    async function sha(t) { var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
+    async function prova(t) { if (await sha(t.trim().toLowerCase()) === H) { try { localStorage.setItem("oda_porta", H); } catch (e) {} avvia(); } else document.getElementById("sbagliata").textContent = "Wrong password"; }
+    var gia = null; try { gia = localStorage.getItem("oda_porta"); } catch (e) {}
+    if (gia === H) avvia();
+    document.getElementById("entra").onclick = function () { prova(document.getElementById("parola").value); };
+    document.getElementById("parola").onkeydown = function (e) { if (e.key === "Enter") prova(e.target.value); };
+  </script>
+</body>
 </html>
