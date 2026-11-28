@@ -19,9 +19,11 @@
     #unity-canvas { width: 100%; height: 100%; display: block; background: #0b1c33; }
     /* sul PC lo schermo parte sotto la barra di stato, come in Safari su un iPhone vero (l'isola non copre il gioco) */
     #schermo { position: absolute; left: 0; right: 0; bottom: 0; top: 0; }
-    body.pc #schermo { top: 6.2%; }
+    /* Elton 28/11, come Clash Royale: il gioco riempie tutto l'iPhone e ora, campo e batteria stanno sopra l'immagine */
     #stato { display: none; }
-    body.pc #stato { display: flex; position: absolute; top: 0; left: 0; right: 0; height: 6.2%; align-items: center; justify-content: space-between; padding: 0 9%; box-sizing: border-box; color: #fff; font-weight: 700; font-size: 15px; background: #000; z-index: 4; }
+    body.pc #stato { display: flex; position: absolute; top: 0; left: 0; right: 0; height: 6.9%; align-items: center; justify-content: space-between; padding: 0 8% 0 11%; box-sizing: border-box; color: #fff; font-weight: 700; font-size: 16px; z-index: 6; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+    #stato .dx { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+    #stato svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
     /* caricamento e porta, dentro lo schermo del telefono */
     .velo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#0b1c33, #12335e); color: #fff; z-index: 4; }
     .titolo { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #f5c542; text-shadow: 0 3px 0 #7a4a00; }
@@ -37,7 +39,11 @@
 <body>
   <div id="telefono">
     <div id="isola"></div>
-    <div id="stato"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
+    <div id="stato"><span id="ora">9:41</span><span class="dx">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <span>4G</span>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><rect x="24.5" y="4" width="2" height="5" rx="1" fill="#fff" fill-opacity=".5"/></svg>
+    </span></div>
     <div id="schermo">
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="caricamento" class="velo" style="display:none">
@@ -68,6 +74,8 @@
       tel.style.width = w + "px"; tel.style.height = h + "px";
     }
     misura(); window.addEventListener("resize", misura);
+    function orologio() { var d = new Date(); document.getElementById("ora").textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); }
+    orologio(); setInterval(orologio, 20000);
 
     var canvas = document.getElementById("unity-canvas");
     var config = {
