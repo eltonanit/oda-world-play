@@ -30,9 +30,8 @@
     .sotto { font-size: 14px; opacity: .8; text-align: center; padding: 0 24px; }
     /* Elton 1/12, come Clash Royale: la locandina di ODA WORLD riempie lo schermo, la barra sta sul bordo in basso con la percentuale.
        La locandina e' meno alta di un telefono: sotto continua il suo mare, specchiato (cosi' il logo non si taglia ai lati) */
-    #caricamento { background: linear-gradient(#041227 0, #041227 3.5%, transparent 8%) center top / 100% 100% no-repeat, #041227 url(TemplateData/carica.jpg) center 30% / 100% auto no-repeat; justify-content: flex-end; gap: 3px; padding-bottom: calc(1.6% + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; }
-    #caricamento::before { content: ""; position: absolute; left: 0; right: 0; top: 0; margin-top: 184.4%; aspect-ratio: 941 / 1610; background: url(TemplateData/carica.jpg) center top / 100% auto no-repeat; transform: scaleY(-1); z-index: 0; }
-    #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 17%; background: linear-gradient(transparent, rgba(2,8,20,.96) 55%); z-index: 0; }
+    #caricamento { background: #041227 url(TemplateData/carica.jpg?v=2) center center / cover no-repeat; justify-content: flex-end; gap: 3px; padding-bottom: calc(1.6% + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; }
+    #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(transparent, rgba(2,8,20,.75)); z-index: 0; }
     #caricamento > * { position: relative; z-index: 1; }
     #caricamento #barra { width: 94%; height: 13px; border-radius: 4px; background: rgba(8,20,45,.7); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
     #caricamento #pieno { background: linear-gradient(90deg, #2f8cff, #7fd0ff); }
