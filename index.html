@@ -80,9 +80,9 @@
     var canvas = document.getElementById("unity-canvas");
     var config = {
       arguments: [],
-      dataUrl: "Build/Web.data.unityweb?v=71647610e3",
-      frameworkUrl: "Build/Web.framework.js.unityweb?v=71647610e3",
-      codeUrl: "Build/Web.wasm.unityweb?v=71647610e3",
+      dataUrl: "Build/Web.data.unityweb?v=62cec45007",
+      frameworkUrl: "Build/Web.framework.js.unityweb?v=62cec45007",
+      codeUrl: "Build/Web.wasm.unityweb?v=62cec45007",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "ODA WORLD", productName: "ODA WORLD", productVersion: "1.0",
       autoSyncPersistentDataPath: true,   // chiavi, quadratini e progressi restano riaprendo il link
@@ -94,7 +94,7 @@
       document.getElementById("porta").remove();
       var vel = document.getElementById("caricamento"); vel.style.display = "flex";
       var s = document.createElement("script");
-      s.src = "Build/Web.loader.js?v=71647610e3";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
+      s.src = "Build/Web.loader.js?v=62cec45007";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
       s.onload = function () {
         createUnityInstance(canvas, config, function (p) {
           var v = Math.round(p * 100);
