@@ -28,14 +28,17 @@
     .velo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#0b1c33, #12335e); color: #fff; z-index: 4; }
     .titolo { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #f5c542; text-shadow: 0 3px 0 #7a4a00; }
     .sotto { font-size: 14px; opacity: .8; text-align: center; padding: 0 24px; }
-    /* Elton 1/12, come Clash Royale: la locandina di ODA WORLD a tutto schermo, in basso la barra e la percentuale */
-    #caricamento { background: #041227 url(TemplateData/carica.jpg) center top / 100% auto no-repeat; justify-content: flex-end; gap: 6px; padding-bottom: 6%; box-sizing: border-box; }
-    #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(transparent, #041227 52%); z-index: 0; }
+    /* Elton 1/12, come Clash Royale: la locandina di ODA WORLD riempie lo schermo, la barra sta sul bordo in basso con la percentuale.
+       La locandina e' meno alta di un telefono: sotto continua il suo mare, specchiato (cosi' il logo non si taglia ai lati) */
+    #caricamento { background: #041227 url(TemplateData/carica.jpg) center top / 100% auto no-repeat; justify-content: flex-end; gap: 3px; padding-bottom: calc(1.6% + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; }
+    #caricamento::before { content: ""; position: absolute; left: 0; right: 0; top: 0; margin-top: 170.8%; aspect-ratio: 941 / 1610; background: url(TemplateData/carica.jpg) center top / 100% auto no-repeat; transform: scaleY(-1); z-index: 0; }
+    #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 17%; background: linear-gradient(transparent, rgba(2,8,20,.96) 55%); z-index: 0; }
     #caricamento > * { position: relative; z-index: 1; }
-    #caricamento #barra { width: 80%; height: 16px; background: rgba(8,20,45,.75); border-color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+    #caricamento #barra { width: 94%; height: 13px; border-radius: 4px; background: rgba(8,20,45,.7); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
     #caricamento #pieno { background: linear-gradient(90deg, #2f8cff, #7fd0ff); }
-    #caricamento #perc { font-size: 22px; color: #fff; text-shadow: 0 2px 3px #000, 0 0 6px #000; }
+    #caricamento #perc { font-size: 20px; color: #fff; text-shadow: 0 2px 3px #000, 0 0 6px #000; }
     #caricamento .sotto { font-size: 12px; text-shadow: 0 1px 2px #000; }
+    #caricamento .sotto:empty { display: none; }
     #barra { width: 62%; height: 14px; border-radius: 10px; background: rgba(255,255,255,.15); overflow: hidden; border: 2px solid #f5c542; }
     #pieno { width: 0; height: 100%; background: linear-gradient(90deg, #f5c542, #ffe08a); transition: width .3s; }
     #perc { font-size: 18px; font-weight: 800; color: #ffe08a; }
@@ -57,7 +60,7 @@
     <div id="caricamento" class="velo" style="display:none">
       <div id="barra"><div id="pieno"></div></div>
       <div id="perc">0%</div>
-      <div class="sotto" id="nota">First time: about 70 MB to download.<br>Next time it opens much faster.</div>
+      <div class="sotto" id="nota"></div>
     </div>
     <div id="porta" class="velo">
       <div class="titolo">ODA WORLD</div>
