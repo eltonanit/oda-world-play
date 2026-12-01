@@ -89,9 +89,9 @@
     var canvas = document.getElementById("unity-canvas");
     var config = {
       arguments: [],
-      dataUrl: "Build/Web.data.unityweb?v=041d531201",
-      frameworkUrl: "Build/Web.framework.js.unityweb?v=041d531201",
-      codeUrl: "Build/Web.wasm.unityweb?v=041d531201",
+      dataUrl: "Build/Web.data.unityweb?v=7779d07174",
+      frameworkUrl: "Build/Web.framework.js.unityweb?v=7779d07174",
+      codeUrl: "Build/Web.wasm.unityweb?v=7779d07174",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "ODA WORLD", productName: "ODA WORLD", productVersion: "1.0",
       autoSyncPersistentDataPath: true,   // chiavi, quadratini e progressi restano riaprendo il link
@@ -103,7 +103,7 @@
       document.getElementById("porta").remove();
       var vel = document.getElementById("caricamento"); vel.style.display = "flex";
       var s = document.createElement("script");
-      s.src = "Build/Web.loader.js?v=041d531201";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
+      s.src = "Build/Web.loader.js?v=7779d07174";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
       s.onload = function () {
         // sempre un numero: fino al 90 e' lo scaricamento vero, poi il gioco si avvia e il numero sale piano fino al 99
         var mostrato = 0, avvio = null;
