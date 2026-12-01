@@ -28,6 +28,14 @@
     .velo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#0b1c33, #12335e); color: #fff; z-index: 4; }
     .titolo { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #f5c542; text-shadow: 0 3px 0 #7a4a00; }
     .sotto { font-size: 14px; opacity: .8; text-align: center; padding: 0 24px; }
+    /* Elton 1/12, come Clash Royale: la locandina di ODA WORLD a tutto schermo, in basso la barra e la percentuale */
+    #caricamento { background: #041227 url(TemplateData/carica.jpg) center top / 100% auto no-repeat; justify-content: flex-end; gap: 6px; padding-bottom: 6%; box-sizing: border-box; }
+    #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(transparent, #041227 52%); z-index: 0; }
+    #caricamento > * { position: relative; z-index: 1; }
+    #caricamento #barra { width: 80%; height: 16px; background: rgba(8,20,45,.75); border-color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+    #caricamento #pieno { background: linear-gradient(90deg, #2f8cff, #7fd0ff); }
+    #caricamento #perc { font-size: 22px; color: #fff; text-shadow: 0 2px 3px #000, 0 0 6px #000; }
+    #caricamento .sotto { font-size: 12px; text-shadow: 0 1px 2px #000; }
     #barra { width: 62%; height: 14px; border-radius: 10px; background: rgba(255,255,255,.15); overflow: hidden; border: 2px solid #f5c542; }
     #pieno { width: 0; height: 100%; background: linear-gradient(90deg, #f5c542, #ffe08a); transition: width .3s; }
     #perc { font-size: 18px; font-weight: 800; color: #ffe08a; }
@@ -47,7 +55,6 @@
     <div id="schermo">
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="caricamento" class="velo" style="display:none">
-      <div class="titolo">ODA WORLD</div>
       <div id="barra"><div id="pieno"></div></div>
       <div id="perc">0%</div>
       <div class="sotto" id="nota">First time: about 70 MB to download.<br>Next time it opens much faster.</div>
@@ -96,11 +103,16 @@
       var s = document.createElement("script");
       s.src = "Build/Web.loader.js?v=182d904d96";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
       s.onload = function () {
+        // sempre un numero: fino al 90 e' lo scaricamento vero, poi il gioco si avvia e il numero sale piano fino al 99
+        var mostrato = 0, avvio = null;
+        function segna(v) { mostrato = Math.max(mostrato, Math.min(99, v)); document.getElementById("pieno").style.width = mostrato + "%"; document.getElementById("perc").textContent = mostrato + "%"; }
         createUnityInstance(canvas, config, function (p) {
-          var v = Math.round(p * 100);
-          document.getElementById("pieno").style.width = v + "%";
-          document.getElementById("perc").textContent = v < 90 ? v + "%" : "Starting the game…";
-        }).then(function () { vel.remove(); })
+          segna(Math.round(p * 100));
+          if (p >= 0.9 && !avvio) avvio = setInterval(function () { segna(mostrato + 1); }, 900);
+        }).then(function () {
+          // il motore e' partito ma per qualche secondo mostra il suo logo: la locandina resta sopra finche' non c'e' il gioco
+          setTimeout(function () { clearInterval(avvio); document.getElementById("pieno").style.width = "100%"; document.getElementById("perc").textContent = "100%"; setTimeout(function () { vel.remove(); }, 300); }, 5000);
+        })
           .catch(function (m) { document.getElementById("nota").textContent = "Error: " + m; });
       };
       document.body.appendChild(s);
