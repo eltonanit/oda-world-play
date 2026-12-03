@@ -33,13 +33,28 @@
     #caricamento { background: #041227 url(TemplateData/carica.jpg?v=2) center center / cover no-repeat; justify-content: flex-end; gap: 3px; padding-bottom: calc(1.6% + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; }
     #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(transparent, rgba(2,8,20,.75)); z-index: 0; }
     #caricamento > * { position: relative; z-index: 1; }
-    /* 3/12 Elton: i personaggi si muovono appena mentre carica (come Clash Royale). Due copie del manifesto ritagliate a sfumare:
-       la ciurma respira, la nave dondola sulle onde. Il resto del manifesto resta fermo. */
-    #caricamento .viva { position: absolute; inset: 0; z-index: 0; background: url(TemplateData/carica.jpg?v=2) center center / cover no-repeat; pointer-events: none; will-change: transform; }
-    #caricamento .ciurma { -webkit-mask-image: linear-gradient(transparent 3%, #000 13%, #000 44%, transparent 51%); mask-image: linear-gradient(transparent 3%, #000 13%, #000 44%, transparent 51%); transform-origin: 50% 50%; animation: respiro 4.6s ease-in-out infinite alternate; }
-    #caricamento .nave { -webkit-mask-image: radial-gradient(ellipse 26% 9% at 47% 73%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 26% 9% at 47% 73%, #000 50%, transparent 100%); transform-origin: 47% 77%; animation: dondolo 3.4s ease-in-out infinite alternate; }
-    @keyframes respiro { from { transform: scale(1) translateY(0); } to { transform: scale(1.02); } }
+    /* 3/12 Elton: ognuno della ciurma si sposta appena per conto suo (Luffy a destra, Zoro in alto, Sanji a destra...), la nave
+       dondola, e oltre il 90% la luce del sole si allarga. Il manifesto e una sola immagine: ogni personaggio e una copia ritagliata
+       a sfumare attorno a lui, che scivola di pochi punti. Il riquadro .manifesto ha le misure esatte dell immagine (868x1812). */
+    #caricamento { container-type: size; --sole: 0; }
+    #caricamento .manifesto { position: absolute; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 868 / 1812)); height: max(100cqh, calc(100cqw * 1812 / 868)); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; }
+    #caricamento .viva { position: absolute; inset: 0; background: url(TemplateData/carica.jpg?v=2) center / 100% 100% no-repeat; will-change: transform; animation: scivola var(--t) ease-in-out var(--r) infinite alternate; }
+    @keyframes scivola { from { transform: translate(calc(var(--dx) * -0.5), calc(var(--dy) * -0.5)); } to { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5)); } }
+    #caricamento .franky { -webkit-mask-image: radial-gradient(ellipse 9% 5% at 33% 21%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 9% 5% at 33% 21%, #000 62%, transparent 100%); --dx: -1.05%; --dy: -0.38%; --t: 4.4s; --r: -1.0s; }
+    #caricamento .brook { -webkit-mask-image: radial-gradient(ellipse 11% 6% at 57% 20%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 11% 6% at 57% 20%, #000 62%, transparent 100%); --dx: 0.30%; --dy: -0.60%; --t: 5.2s; --r: -2.2s; }
+    #caricamento .jinbe { -webkit-mask-image: radial-gradient(ellipse 10% 5% at 86% 22.5%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10% 5% at 86% 22.5%, #000 62%, transparent 100%); --dx: 1.20%; --dy: -0.30%; --t: 4.9s; --r: -0.4s; }
+    #caricamento .zoro { -webkit-mask-image: radial-gradient(ellipse 10% 5.5% at 22% 27%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10% 5.5% at 22% 27%, #000 62%, transparent 100%); --dx: -0.45%; --dy: -0.60%; --t: 4.1s; --r: -3.0s; }
+    #caricamento .sanji { -webkit-mask-image: radial-gradient(ellipse 9% 4.5% at 71% 28%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 9% 4.5% at 71% 28%, #000 62%, transparent 100%); --dx: 1.35%; --dy: 0.15%; --t: 4.6s; --r: -1.7s; }
+    #caricamento .robin { -webkit-mask-image: radial-gradient(ellipse 7% 4% at 33.5% 31.5%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 7% 4% at 33.5% 31.5%, #000 62%, transparent 100%); --dx: -0.90%; --dy: 0.22%; --t: 5.4s; --r: -2.6s; }
+    #caricamento .usopp { -webkit-mask-image: radial-gradient(ellipse 12% 5.5% at 16% 40%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 12% 5.5% at 16% 40%, #000 62%, transparent 100%); --dx: -1.20%; --dy: 0.38%; --t: 3.9s; --r: -0.8s; }
+    #caricamento .nami { -webkit-mask-image: radial-gradient(ellipse 10% 5% at 79% 37%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10% 5% at 79% 37%, #000 62%, transparent 100%); --dx: 1.05%; --dy: 0.38%; --t: 4.8s; --r: -3.4s; }
+    #caricamento .chopper { -webkit-mask-image: radial-gradient(ellipse 12% 5.5% at 80% 48.5%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 12% 5.5% at 80% 48.5%, #000 62%, transparent 100%); --dx: 0.60%; --dy: 0.52%; --t: 3.3s; --r: -1.3s; }
+    #caricamento .luffy { -webkit-mask-image: radial-gradient(ellipse 19% 9% at 52% 37.5%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 19% 9% at 52% 37.5%, #000 62%, transparent 100%); --dx: 1.50%; --dy: -0.15%; --t: 4.3s; --r: 0s; }
+    #caricamento .nave { -webkit-mask-image: radial-gradient(ellipse 22% 8% at 47% 74%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 22% 8% at 47% 74%, #000 50%, transparent 100%); transform-origin: 47% 78%; animation: dondolo 3.4s ease-in-out infinite alternate; }
     @keyframes dondolo { from { transform: rotate(-0.9deg) translateY(0.15%); } to { transform: rotate(0.9deg) translateY(-0.25%); } }
+    #caricamento .sole { position: absolute; left: 65%; top: 74.5%; width: 150%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen;
+      background: radial-gradient(circle, rgba(255,250,215,.95) 0%, rgba(255,205,95,.6) 14%, rgba(255,150,50,.26) 34%, rgba(255,120,40,0) 62%);
+      opacity: calc(0.18 + var(--sole) * 0.82); transform: translate(-50%, -50%) scale(calc(0.3 + var(--sole) * 0.7)); transition: opacity 1.2s ease, transform 1.2s ease; }
     @media (prefers-reduced-motion: reduce) { #caricamento .viva { animation: none; } }
     #caricamento #barra { width: 94%; height: 13px; border-radius: 4px; background: rgba(8,20,45,.7); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
     #caricamento #pieno { background: linear-gradient(90deg, #2f8cff, #7fd0ff); }
@@ -65,7 +80,7 @@
     <div id="schermo">
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="caricamento" class="velo" style="display:none">
-      <div class="viva ciurma"></div><div class="viva nave"></div>
+      <div class="manifesto"><div class="viva franky"></div><div class="viva brook"></div><div class="viva jinbe"></div><div class="viva zoro"></div><div class="viva sanji"></div><div class="viva robin"></div><div class="viva usopp"></div><div class="viva nami"></div><div class="viva chopper"></div><div class="viva luffy"></div><div class="viva nave"></div><div class="sole"></div></div>
       <div id="barra"><div id="pieno"></div></div>
       <div id="perc">0%</div>
       <div class="sotto" id="nota"></div>
@@ -116,7 +131,7 @@
       s.onload = function () {
         // sempre un numero: fino al 90 e' lo scaricamento vero, poi il gioco si avvia e il numero sale piano fino al 99
         var mostrato = 0, avvio = null;
-        function segna(v) { mostrato = Math.max(mostrato, Math.min(99, v)); document.getElementById("pieno").style.width = mostrato + "%"; document.getElementById("perc").textContent = mostrato + "%"; }
+        function segna(v) { mostrato = Math.max(mostrato, Math.min(99, v)); document.getElementById("pieno").style.width = mostrato + "%"; document.getElementById("perc").textContent = mostrato + "%"; vel.style.setProperty("--sole", Math.max(0, Math.min(1, (mostrato - 88) / 11))); }
         createUnityInstance(canvas, config, function (p) {
           segna(Math.round(p * 100));
           if (p >= 0.9 && !avvio) avvio = setInterval(function () { segna(mostrato + 1); }, 900);
