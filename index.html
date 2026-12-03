@@ -33,6 +33,14 @@
     #caricamento { background: #041227 url(TemplateData/carica.jpg?v=2) center center / cover no-repeat; justify-content: flex-end; gap: 3px; padding-bottom: calc(1.6% + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; }
     #caricamento::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(transparent, rgba(2,8,20,.75)); z-index: 0; }
     #caricamento > * { position: relative; z-index: 1; }
+    /* 3/12 Elton: i personaggi si muovono appena mentre carica (come Clash Royale). Due copie del manifesto ritagliate a sfumare:
+       la ciurma respira, la nave dondola sulle onde. Il resto del manifesto resta fermo. */
+    #caricamento .viva { position: absolute; inset: 0; z-index: 0; background: url(TemplateData/carica.jpg?v=2) center center / cover no-repeat; pointer-events: none; will-change: transform; }
+    #caricamento .ciurma { -webkit-mask-image: linear-gradient(transparent 3%, #000 13%, #000 44%, transparent 51%); mask-image: linear-gradient(transparent 3%, #000 13%, #000 44%, transparent 51%); transform-origin: 50% 50%; animation: respiro 4.6s ease-in-out infinite alternate; }
+    #caricamento .nave { -webkit-mask-image: radial-gradient(ellipse 26% 9% at 47% 73%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 26% 9% at 47% 73%, #000 50%, transparent 100%); transform-origin: 47% 77%; animation: dondolo 3.4s ease-in-out infinite alternate; }
+    @keyframes respiro { from { transform: scale(1) translateY(0); } to { transform: scale(1.02); } }
+    @keyframes dondolo { from { transform: rotate(-0.9deg) translateY(0.15%); } to { transform: rotate(0.9deg) translateY(-0.25%); } }
+    @media (prefers-reduced-motion: reduce) { #caricamento .viva { animation: none; } }
     #caricamento #barra { width: 94%; height: 13px; border-radius: 4px; background: rgba(8,20,45,.7); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
     #caricamento #pieno { background: linear-gradient(90deg, #2f8cff, #7fd0ff); }
     #caricamento #perc { font-size: 20px; color: #fff; text-shadow: 0 2px 3px #000, 0 0 6px #000; }
@@ -57,6 +65,7 @@
     <div id="schermo">
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="caricamento" class="velo" style="display:none">
+      <div class="viva ciurma"></div><div class="viva nave"></div>
       <div id="barra"><div id="pieno"></div></div>
       <div id="perc">0%</div>
       <div class="sotto" id="nota"></div>
