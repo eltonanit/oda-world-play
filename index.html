@@ -38,7 +38,10 @@
        gia riempito; sotto c e fondo.jpg. Ognuno ondeggia piano tutto intero attorno ai suoi piedi (.c) e a ogni scatto della
        percentuale fa un movimento piu deciso nella sua direzione (.p). La nave dondola, oltre il 90% il sole si allarga. */
     #caricamento { container-type: size; --sole: 0; }
-    #caricamento .manifesto { position: absolute; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 868 / 1812)); height: max(100cqh, calc(100cqw * 1812 / 868)); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; background: url(TemplateData/ciurma/fondo.jpg) center / 100% 100% no-repeat; }
+    #caricamento .manifesto { position: absolute; left: 50%; top: 50%; width: max(100cqw, calc(100cqh * 868 / 1812)); height: max(100cqh, calc(100cqw * 1812 / 868)); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; background: url(TemplateData/ciurma/fondo.jpg) center / 100% 100% no-repeat; opacity: 0; transition: opacity .35s ease; }
+    /* 3/12 sera, Elton: "ho fatto ricarica e si e rotto": il fondo (coi buchi riempiti a strisce) arrivava prima dei personaggi.
+       Il manifesto a strati si mostra solo quando ci sono tutti i suoi pezzi; fino ad allora si vede il manifesto intero, fermo. */
+    #caricamento .manifesto.pronto { opacity: 1; }
     #caricamento .viva { position: absolute; inset: 0; background: url(TemplateData/carica.jpg?v=2) center / 100% 100% no-repeat; will-change: transform; }
     #caricamento .p, #caricamento .c { position: absolute; transform-origin: 50% 100%; will-change: transform; }
     #caricamento .c { inset: 0; background: center / 100% 100% no-repeat; animation: ondeggia var(--t) ease-in-out var(--r) infinite alternate; }
@@ -134,6 +137,10 @@
     function avvia() {
       document.getElementById("porta").remove();
       var vel = document.getElementById("caricamento"); vel.style.display = "flex";
+      (function () {
+        var pezzi = ["fondo.jpg", "cielo-maschera.png", "nuvole.webp", "temporale.webp", "franky.webp", "brook.webp", "jinbe.webp", "zoro.webp", "sanji.webp", "robin.webp", "usopp.webp", "nami.webp", "chopper.webp", "luffy.webp"], arrivati = 0;
+        pezzi.forEach(function (n) { var i = new Image(); i.onload = function () { var fatto = function () { if (++arrivati == pezzi.length) { var m = vel.querySelector(".manifesto"); if (m) m.classList.add("pronto"); } }; if (i.decode) i.decode().then(fatto, fatto); else fatto(); }; i.src = "TemplateData/ciurma/" + n; });
+      })();
       var s = document.createElement("script");
       s.src = "Build/Web.loader.js?v=5b31afffc3";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
       s.onload = function () {
