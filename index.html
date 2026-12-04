@@ -124,9 +124,9 @@
     var canvas = document.getElementById("unity-canvas");
     var config = {
       arguments: [],
-      dataUrl: "Build/Web.data.unityweb?v=3036b5a2a1",
-      frameworkUrl: "Build/Web.framework.js.unityweb?v=3036b5a2a1",
-      codeUrl: "Build/Web.wasm.unityweb?v=3036b5a2a1",
+      dataUrl: "Build/Web.data.unityweb?v=dc8bb31d68",
+      frameworkUrl: "Build/Web.framework.js.unityweb?v=dc8bb31d68",
+      codeUrl: "Build/Web.wasm.unityweb?v=dc8bb31d68",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "ODA WORLD", productName: "ODA WORLD", productVersion: "1.0",
       autoSyncPersistentDataPath: true,   // chiavi, quadratini e progressi restano riaprendo il link
@@ -142,7 +142,7 @@
         pezzi.forEach(function (n) { var i = new Image(); i.onload = function () { var fatto = function () { if (++arrivati == pezzi.length) { var m = vel.querySelector(".manifesto"); if (m) m.classList.add("pronto"); } }; if (i.decode) i.decode().then(fatto, fatto); else fatto(); }; i.src = "TemplateData/ciurma/" + n; });
       })();
       var s = document.createElement("script");
-      s.src = "Build/Web.loader.js?v=3036b5a2a1";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
+      s.src = "Build/Web.loader.js?v=dc8bb31d68";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
       s.onload = function () {
         // sempre un numero: fino al 90 e' lo scaricamento vero, poi il gioco si avvia e il numero sale piano fino al 99
         var mostrato = 0, avvio = null;
