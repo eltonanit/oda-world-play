@@ -7,7 +7,7 @@ img = cv2.imread(T + '/carica.jpg'); H, W = img.shape[:2]
 html = open(T + '/../index.html', encoding='utf-8').read()
 pos = {}
 for m in re.finditer(r'left:([\d.]+)%;top:([\d.]+)%;width:([\d.]+)%;height:([\d.]+)%;[^"]*"><div class="c" style="background-image:url\(TemplateData/ciurma/(\w+)\.webp', html):
-    pos[m.group(5)] = [float(m.group(i)) for i in range(1, 5)]
+    pos[m.group(5).rstrip('2')] = [float(m.group(i)) for i in range(1, 5)]
 ordine = ['franky','brook','jinbe','zoro','sanji','robin','usopp','nami','luffy','chopper']
 def alfa(n):
     a = np.zeros((H, W), np.float32); p = np.array(Image.open(f'{T}/ciurma/{n}.webp'))[..., 3] / 255.0
@@ -22,13 +22,14 @@ b, g, r = [img[..., i].astype(np.int32) for i in range(3)]
 non_cielo = ((r > b + 12)).astype(np.uint8)
 giallo = ((r > 190) & (g > 150) & (b < 130)).astype(np.uint8)          # le piume di Brook restano a Brook
 spada = np.zeros((H, W), np.uint8); cv2.line(spada, (8, 376), (168, 600), 1, 40)   # la spada di Zoro sta nel fondo, ferma: non e' di Franky
-non_cielo &= (1 - giallo) & (1 - spada)
+# 5/12: la spada entra nel pezzo di Franky (prima restava nel fondo, che non si ingrandisce col gruppo: oltre l'80% il pugno si spezzava)
+non_cielo = (non_cielo & (1 - giallo) & (1 - spada)) | (spada & (b <= r + 12).astype(np.uint8))
 scatola = np.zeros((H, W), np.uint8); scatola[285:585, 5:int(sys.argv[3]) if len(sys.argv) > 3 else 400] = 1
 nuova = vecchia | (non_cielo & scatola & (1 - davanti))
 k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
 nuova = cv2.morphologyEx(nuova, cv2.MORPH_CLOSE, k); nuova = cv2.morphologyEx(nuova, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
 inv = (1 - nuova).astype(np.uint8); ff = np.zeros((H + 2, W + 2), np.uint8); cv2.floodFill(inv, ff, (0, 0), 2); nuova[inv == 1] = 1
-nuova[davanti > 0] = 0; nuova[(spada > 0) & (vecchia == 0)] = 0
+nuova[davanti > 0] = 0
 nn, lab, st, _ = cv2.connectedComponentsWithStats(nuova, 8); tieni = np.zeros_like(nuova)
 for i in range(1, nn):
     if st[i, cv2.CC_STAT_AREA] >= 0.03 * st[1:, cv2.CC_STAT_AREA].max(): tieni[lab == i] = 1
@@ -50,7 +51,10 @@ d = [round(100 * x0 / W, 3), round(100 * y0 / H, 3), round(100 * (x1 - x0) / W, 
 print('posto', d, 'vecchio', pos['franky'])
 open(OUT + '/posto.txt', 'w').write(f'left:{d[0]}%;top:{d[1]}%;width:{d[2]}%;height:{d[3]}%')
 # prove: manifesto ricomposto con Franky spostato ai due estremi, vecchio e nuovo
-fondo = Image.open(T + '/ciurma/fondo.jpg').convert('RGBA')
+# il fondo senza la spada (ora sta nel pezzo): la striscia si riempie col cielo attorno
+fo = cv2.imread(T + '/ciurma/fondo.jpg'); via = cv2.dilate(spada, np.ones((9, 9), np.uint8)) * 255
+fo = cv2.inpaint(fo, via, 9, cv2.INPAINT_TELEA); cv2.imwrite(OUT + '/fondo2.jpg', fo, [cv2.IMWRITE_JPEG_QUALITY, 90])
+fondo = Image.open(OUT + '/fondo2.jpg').convert('RGBA')
 def prova(fr, p, sp, nome):
     im = fondo.copy()
     for n in ordine:
