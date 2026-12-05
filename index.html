@@ -26,6 +26,17 @@
     #stato svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
     /* caricamento e porta, dentro lo schermo del telefono */
     .velo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(#0b1c33, #12335e); color: #fff; z-index: 4; }
+    /* Elton 5/12, primo avvio: prima di tutto la domanda della beta ("e' la prima volta che entri?"), poi ELAB bianco su nero,
+       poi il caricamento. La risposta va al gioco in window.odaPrimaVolta (Assets/Scripts/UI/PrimoAvvio.cs fa il resto). */
+    #domanda { background: #0a1a44; gap: 0; }
+    #domanda img { width: 58%; margin-bottom: 7%; }
+    #domanda .chiede { font-size: clamp(20px, 3.1vh, 30px); font-weight: 800; text-align: center; padding: 0 8%; }
+    #domanda .sotto { margin: 8px 0 7%; }
+    #domanda button { width: 60%; aspect-ratio: 532 / 126; margin-top: 3.5%; border: 0; padding: 0 0 1% 0; background: url(TemplateData/primo-avvio/tasto.webp) center / 100% 100% no-repeat; color: #5a2d0c; font: 900 clamp(18px, 2.9vh, 28px) system-ui, -apple-system, sans-serif; letter-spacing: 1px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #domanda button:active { transform: scale(.95); }
+    #elab { background: #000; z-index: 7; transition: opacity .35s; }
+    #elab img { width: 68%; }
+    #elab.via { opacity: 0; pointer-events: none; }
     .titolo { font-size: 32px; font-weight: 900; letter-spacing: 1px; color: #f5c542; text-shadow: 0 3px 0 #7a4a00; }
     .sotto { font-size: 14px; opacity: .8; text-align: center; padding: 0 24px; }
     /* Elton 1/12, come Clash Royale: la locandina di ODA WORLD riempie lo schermo, la barra sta sul bordo in basso con la percentuale.
@@ -96,6 +107,14 @@
       <div id="perc">0%</div>
       <div class="sotto" id="nota"></div>
     </div>
+    <div id="domanda" class="velo" style="display:none">
+      <img src="TemplateData/primo-avvio/logo.webp" alt="ODA WORLD">
+      <div class="chiede">Is this your first time here?</div>
+      <div class="sotto">Beta test question</div>
+      <button id="prima-si">YES</button>
+      <button id="prima-no">NO</button>
+    </div>
+    <div id="elab" class="velo" style="display:none"><img src="TemplateData/primo-avvio/elab.webp" alt="ELAB"></div>
     <div id="porta" class="velo">
       <div class="titolo">ODA WORLD</div>
       <div class="sotto">Private preview · invite only</div>
@@ -124,9 +143,9 @@
     var canvas = document.getElementById("unity-canvas");
     var config = {
       arguments: [],
-      dataUrl: "Build/Web.data.unityweb?v=11ce66bc57",
-      frameworkUrl: "Build/Web.framework.js.unityweb?v=11ce66bc57",
-      codeUrl: "Build/Web.wasm.unityweb?v=11ce66bc57",
+      dataUrl: "Build/Web.data.unityweb?v=5fddda3634",
+      frameworkUrl: "Build/Web.framework.js.unityweb?v=5fddda3634",
+      codeUrl: "Build/Web.wasm.unityweb?v=5fddda3634",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "ODA WORLD", productName: "ODA WORLD", productVersion: "1.0",
       autoSyncPersistentDataPath: true,   // chiavi, quadratini e progressi restano riaprendo il link
@@ -134,15 +153,28 @@
       showBanner: function (msg, type) { if (type == "error") document.getElementById("nota").textContent = msg; },
     };
 
+    // il primo avvio: la domanda della beta, poi ELAB per quasi due secondi mentre sotto parte gia' lo scaricamento
+    function chiedi() {
+      var po = document.getElementById("porta"); if (po) po.remove();
+      var d = document.getElementById("domanda"); d.style.display = "flex";
+      function scelto(si) {
+        window.odaPrimaVolta = si; d.remove();
+        var e = document.getElementById("elab"); e.style.display = "flex";
+        avvia();
+        setTimeout(function () { e.classList.add("via"); setTimeout(function () { e.remove(); }, 400); }, 1800);
+      }
+      document.getElementById("prima-si").onclick = function () { scelto(true); };
+      document.getElementById("prima-no").onclick = function () { scelto(false); };
+    }
     function avvia() {
-      document.getElementById("porta").remove();
+      var po = document.getElementById("porta"); if (po) po.remove();
       var vel = document.getElementById("caricamento"); vel.style.display = "flex";
       (function () {
         var pezzi = ["fondo2.jpg", "cielo-maschera.png", "nuvole.webp", "temporale.webp", "franky4.webp", "brook.webp", "jinbe.webp", "zoro.webp", "sanji.webp", "robin.webp", "usopp.webp", "nami.webp", "chopper.webp", "luffy.webp"], arrivati = 0;
         pezzi.forEach(function (n) { var i = new Image(); i.onload = function () { var fatto = function () { if (++arrivati == pezzi.length) { var m = vel.querySelector(".manifesto"); if (m) m.classList.add("pronto"); } }; if (i.decode) i.decode().then(fatto, fatto); else fatto(); }; i.src = "TemplateData/ciurma/" + n; });
       })();
       var s = document.createElement("script");
-      s.src = "Build/Web.loader.js?v=11ce66bc57";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
+      s.src = "Build/Web.loader.js?v=5fddda3634";   // ogni versione col suo numero: il browser non mescola file vecchi e nuovi
       s.onload = function () {
         // sempre un numero: fino al 90 e' lo scaricamento vero, poi il gioco si avvia e il numero sale piano fino al 99
         var mostrato = 0, avvio = null;
@@ -187,11 +219,11 @@
     // la porta: non e' una cassaforte (i file sono pubblici), serve a non lasciare il gioco aperto a chi passa
     var H = "b15cb2f22ce538b56805462a538a1468b2d6a66c30a2c560e916c0911ad1e5ab";
     async function sha(t) { var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
-    async function prova(t) { if (await sha(t.trim().toLowerCase()) === H) { try { localStorage.setItem("oda_porta", H); } catch (e) {} avvia(); } else document.getElementById("sbagliata").textContent = "Wrong password"; }
+    async function prova(t) { if (await sha(t.trim().toLowerCase()) === H) { try { localStorage.setItem("oda_porta", H); } catch (e) {} chiedi(); } else document.getElementById("sbagliata").textContent = "Wrong password"; }
     var gia = null; try { gia = localStorage.getItem("oda_porta"); } catch (e) {}
     document.getElementById("entra").onclick = function () { prova(document.getElementById("parola").value); };
     document.getElementById("parola").onkeydown = function (e) { if (e.key === "Enter") prova(e.target.value); };
-    if (gia === H) avvia();
+    if (gia === H) chiedi();
   </script>
 </body>
 </html>
